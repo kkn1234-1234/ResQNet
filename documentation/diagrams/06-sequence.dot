@@ -1,0 +1,53 @@
+digraph R {graph [pad=0.32, bgcolor="white",rankdir=TB,nodesep=0.35,ranksep=0.6,labelloc=t,label="Successful approval and refresh",fontname="Arial Bold",fontsize=21,fontcolor="#122e46"]; node [shape=box,style="rounded,filled",fillcolor="#e6f5f3",color="#24877e",fontname="Arial",fontcolor="#10263d",fontsize=13,margin="0.17,0.13"]; edge [color="#527589",fontname="Arial",fontsize=10,arrowsize=.7];
+graph [ranksep=0.62,nodesep=2.9];
+{rank=same; p0_0 [group="c0",label="Dispatcher"]; p0_1 [group="c1",label="Spring API"]; p0_2 [group="c2",label="PostgreSQL"]; p0_3 [group="c3",label="Live clients"];}
+p0_0 -> p0_1 -> p0_2 -> p0_3 [style=invis,weight=80];
+{rank=same; p1_0 [group="c0",shape=point,width=0.07,label="",style=filled]; p1_1 [group="c1",shape=point,width=0.07,label="",style=filled]; p1_2 [group="c2",shape=point,width=0.07,label="",style=filled]; p1_3 [group="c3",shape=point,width=0.07,label="",style=filled];}
+p0_0 -> p1_0 [style=dashed,arrowhead=none,weight=70];
+p0_1 -> p1_1 [style=dashed,arrowhead=none,weight=70];
+p0_2 -> p1_2 [style=dashed,arrowhead=none,weight=70];
+p0_3 -> p1_3 [style=dashed,arrowhead=none,weight=70];
+p1_0 -> p1_1 [dir=forward,constraint=false,fontsize=12,xlabel="1. Approve team and version"];
+{rank=same; p2_0 [group="c0",shape=point,width=0.07,label="",style=filled]; p2_1 [group="c1",shape=point,width=0.07,label="",style=filled]; p2_2 [group="c2",shape=point,width=0.07,label="",style=filled]; p2_3 [group="c3",shape=point,width=0.07,label="",style=filled];}
+p1_0 -> p2_0 [style=dashed,arrowhead=none,weight=70];
+p1_1 -> p2_1 [style=dashed,arrowhead=none,weight=70];
+p1_2 -> p2_2 [style=dashed,arrowhead=none,weight=70];
+p1_3 -> p2_3 [style=dashed,arrowhead=none,weight=70];
+p2_1 -> p2_2 [dir=forward,constraint=false,fontsize=12,xlabel="2. Lock case and team"];
+{rank=same; p3_0 [group="c0",shape=point,width=0.07,label="",style=filled]; p3_1 [group="c1",shape=point,width=0.07,label="",style=filled]; p3_2 [group="c2",shape=point,width=0.07,label="",style=filled]; p3_3 [group="c3",shape=point,width=0.07,label="",style=filled];}
+p2_0 -> p3_0 [style=dashed,arrowhead=none,weight=70];
+p2_1 -> p3_1 [style=dashed,arrowhead=none,weight=70];
+p2_2 -> p3_2 [style=dashed,arrowhead=none,weight=70];
+p2_3 -> p3_3 [style=dashed,arrowhead=none,weight=70];
+p3_1 -> p3_2 [dir=back,constraint=false,fontsize=12,xlabel="3. Return current state"];
+{rank=same; p4_0 [group="c0",shape=point,width=0.07,label="",style=filled]; p4_1 [group="c1",shape=point,width=0.07,label="",style=filled]; p4_2 [group="c2",shape=point,width=0.07,label="",style=filled]; p4_3 [group="c3",shape=point,width=0.07,label="",style=filled];}
+p3_0 -> p4_0 [style=dashed,arrowhead=none,weight=70];
+p3_1 -> p4_1 [style=dashed,arrowhead=none,weight=70];
+p3_2 -> p4_2 [style=dashed,arrowhead=none,weight=70];
+p3_3 -> p4_3 [style=dashed,arrowhead=none,weight=70];
+p4_1 -> p4_2 [dir=forward,constraint=false,fontsize=12,xlabel="4. Save assignment and history"];
+{rank=same; p5_0 [group="c0",shape=point,width=0.07,label="",style=filled]; p5_1 [group="c1",shape=point,width=0.07,label="",style=filled]; p5_2 [group="c2",shape=point,width=0.07,label="",style=filled]; p5_3 [group="c3",shape=point,width=0.07,label="",style=filled];}
+p4_0 -> p5_0 [style=dashed,arrowhead=none,weight=70];
+p4_1 -> p5_1 [style=dashed,arrowhead=none,weight=70];
+p4_2 -> p5_2 [style=dashed,arrowhead=none,weight=70];
+p4_3 -> p5_3 [style=dashed,arrowhead=none,weight=70];
+p5_1 -> p5_2 [dir=back,constraint=false,fontsize=12,xlabel="5. Commit transaction"];
+{rank=same; p6_0 [group="c0",shape=point,width=0.07,label="",style=filled]; p6_1 [group="c1",shape=point,width=0.07,label="",style=filled]; p6_2 [group="c2",shape=point,width=0.07,label="",style=filled]; p6_3 [group="c3",shape=point,width=0.07,label="",style=filled];}
+p5_0 -> p6_0 [style=dashed,arrowhead=none,weight=70];
+p5_1 -> p6_1 [style=dashed,arrowhead=none,weight=70];
+p5_2 -> p6_2 [style=dashed,arrowhead=none,weight=70];
+p5_3 -> p6_3 [style=dashed,arrowhead=none,weight=70];
+p6_1 -> p6_3 [dir=forward,constraint=false,fontsize=12,xlabel="6. Send refresh event"];
+{rank=same; p7_0 [group="c0",shape=point,width=0.07,label="",style=filled]; p7_1 [group="c1",shape=point,width=0.07,label="",style=filled]; p7_2 [group="c2",shape=point,width=0.07,label="",style=filled]; p7_3 [group="c3",shape=point,width=0.07,label="",style=filled];}
+p6_0 -> p7_0 [style=dashed,arrowhead=none,weight=70];
+p6_1 -> p7_1 [style=dashed,arrowhead=none,weight=70];
+p6_2 -> p7_2 [style=dashed,arrowhead=none,weight=70];
+p6_3 -> p7_3 [style=dashed,arrowhead=none,weight=70];
+p7_0 -> p7_1 [dir=back,constraint=false,fontsize=12,xlabel="7. Return receipt"];
+{rank=same; p8_0 [group="c0",shape=point,width=0.07,label="",style=filled]; p8_1 [group="c1",shape=point,width=0.07,label="",style=filled]; p8_2 [group="c2",shape=point,width=0.07,label="",style=filled]; p8_3 [group="c3",shape=point,width=0.07,label="",style=filled];}
+p7_0 -> p8_0 [style=dashed,arrowhead=none,weight=70];
+p7_1 -> p8_1 [style=dashed,arrowhead=none,weight=70];
+p7_2 -> p8_2 [style=dashed,arrowhead=none,weight=70];
+p7_3 -> p8_3 [style=dashed,arrowhead=none,weight=70];
+p8_1 -> p8_3 [dir=back,constraint=false,fontsize=12,xlabel="8. Fetch authorized state"];
+}

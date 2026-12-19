@@ -1,0 +1,83 @@
+"""Validate the final package with only the Python standard library."""
+from hashlib import sha256
+from io import BytesIO
+from pathlib import Path, PurePosixPath
+import json
+import re
+from zipfile import ZipFile
+
+out = Path("deliverables")
+
+
+def manifest(content):
+    pairs = [line.split("  ", 1) for line in content.splitlines() if line]
+    assert len(pairs) == len({name for h, name in pairs})
+    return {name: h for h, name in pairs}
+
+
+def inspect(archive):
+    assert archive.testzip() is None
+    names = set(archive.namelist())
+    assert len(names) == len(archive.namelist())
+    for name in names:
+        p = PurePosixPath(name)
+        assert not p.is_absolute() and ".." not in p.parts
+        assert not set(p.parts).intersection({
+            ".local", ".venv", ".git", "node_modules", "dist", "target",
+            ".pytest_cache", "__pycache__", "playwright-report", "test-results",
+            "outbox", ".aws", ".codex"
+        }), name
+        assert not p.name.startswith(".env") or p.name == ".env.example"
+        assert p.suffix.lower() not in {".key", ".pem", ".dump", ".db", ".log", ".pfx"}
+        if p.suffix.lower() in {".py", ".ts", ".java", ".json", ".ps1", ".yml", ".txt", ".md", ".properties"}:
+            payload = archive.read(name)
+            assert not re.search(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|AKIA[A-Z0-9]{16}|ghp_[0-9A-Za-z]{36}", payload), name
+    return names
+
+
+checks = manifest((out / "SHA256SUMS.txt").read_text())
+assert len(checks) == 18
+for name, expected in checks.items():
+    assert Path(name).name == name
+    assert sha256((out / name).read_bytes()).hexdigest() == expected, name
+outer = "ResQNet_Complete_Submission_Package.zip"
+with ZipFile(out / outer) as bundle:
+    assert inspect(bundle) == set(checks).difference({outer}) | {"CONTENTS.sha256"}
+    inner = manifest(bundle.read("CONTENTS.sha256").decode())
+    assert inner == {name: h for name, h in checks.items() if name != outer}
+    for name, h in inner.items():
+        data = bundle.read(name)
+        assert sha256(data).hexdigest() == h
+        if not name.endswith(".zip"):
+            continue
+        with ZipFile(BytesIO(data)) as z:
+            members = inspect(z)
+            if name.endswith("Complete_Source_Code.zip"):
+                assert {
+                    "frontend/src/Review.tsx", "frontend/package-lock.json", "frontend/worker.js",
+                    "backend/src/test/java/in/resqnet/NotificationTest.java", "backend/pom.xml",
+                    "ai-service/main.py", "docker-compose.yml", "scripts/Control.ps1", "Start.bat",
+                    ".github/workflows/verify.yml", "PROJECT_STATUS.md", "REQUIREMENTS.md",
+                    "CHANGELOG.md", "TEST_RESULTS.md", "FINAL_AUDIT.md", "testing/audit/runtime.py", "legacy/ResQNet/server.py",
+                }.issubset(members)
+                assert not any("artifacts/" in m for m in members)
+                for m in members:
+                    assert z.read(m) == Path(m).read_bytes(), m
+                with ZipFile(BytesIO(z.read("ResQNet.zip"))) as legacy:
+                    for m in inspect(legacy):
+                        assert legacy.read(m) == z.read("legacy/" + m)
+            elif "Technical_Diagrams" in name:
+                assert len([p for p in members if p.endswith(".svg")]) == 14
+                assert len([p for p in members if p.endswith(".dot")]) == 14
+            elif "AI_Models" in name:
+                assert len(z.read("ai-service/artifacts/model.joblib")) > 0
+                assert len(z.read("ai-service/artifacts/corpus.csv").splitlines()) == 1189
+                assert "category_test" in json.loads(z.read("ai-service/artifacts/metrics.json"))
+            elif "Database_Scripts" in name:
+                assert len([p for p in members if p.endswith(".sql")]) == 4
+            elif "Experiment_Results" in name:
+                assert {"testing/evidence/k6.txt", "experiments/results/observations.json",
+                        "testing/evidence/runtime.json", "testing/evidence/contract-audit.json", "testing/evidence/routes.json", "testing/evidence/audit-browser.txt", "testing/evidence/all-browser.txt", "experiments/results/summary.json"}.issubset(members)
+            print(name, len(members), "files passed")
+print("18 SHA-256 hashes verified. Original prototype matches all archived members.")
+print("Submission SHA-256", checks[outer])

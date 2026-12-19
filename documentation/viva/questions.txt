@@ -1,0 +1,100 @@
+What problem motivated ResQNet?|Two coordinators can select the same team while several residents report one event. The application records who approved a team and preserves the evidence behind each report.
+What does Project 42 require?|A disaster management system that coordinates relief resources and volunteers, accepts incidents, provides updates and supports analysis.
+What did the original prototype store?|One SQLite row held a JSON document containing cases, activity and a global version.
+How does the legacy version prevent lost updates?|BEGIN IMMEDIATE obtains the write lock before checking the version. A stale write receives HTTP 409.
+Why retain the prototype?|Its five tests establish a behavioral baseline for eligibility, concurrency, release, validation and reset.
+Which actions require human judgment?|An officer verifies the report and decides duplicate relationships. A dispatcher approves the team selection.
+What is simulated?|People, teams, incidents, movement, location layers and supplies are fictional. No real emergency service or payment is involved.
+Why use a modular backend?|Stock, assignment and audit changes can participate in one database transaction without coordinating distributed commits.
+Why isolate the AI service?|Python packages train the models independently. Operators can still use the Spring workflows during an inference outage.
+What would a production pilot require?|Partner review, validated records, privacy assessment, resilient infrastructure, accessibility checks and accountable operating procedures.
+What distinguishes authentication from authorization?|Login establishes identity. The server separately checks whether that identity may execute the requested command.
+How are passwords stored?|BCrypt stores a salted adaptive hash. Login compares the submitted password against that hash.
+Why limit password length in bytes?|The selected BCrypt implementation has a 72-byte input limit. UTF-8 characters may use multiple bytes.
+Where does the browser keep session credentials?|HTTP-only cookies hold opaque random values. Their hashes identify database sessions.
+What happens after access expiry?|The client attempts one refresh using its separate cookie. The server replaces the previous session record.
+How long are the sessions valid?|Access lasts 15 minutes. The refresh credential lasts eight hours from issuance and rotates on renewal.
+Why require a custom write header?|A cross-origin browser must preflight that header. An explicit origin allowlist and strict cookies supplement the check.
+How does the verification mailbox work?|The server stores a code digest and expiry, then writes the code to a local file. A successful confirmation consumes it.
+What prevents a new user from choosing administrator access?|Registration disallows the administrator role. A verified account still needs approval.
+How does TOTP work?|The authenticator and server use a shared secret and time counter to derive the same short-lived code.
+What does disabling a user change?|Account changes invalidate current sessions. Login also checks active and verified flags.
+Which data stays out of the dashboard snapshot?|The server excludes password hashes, authenticator secrets, session tokens and private volunteer contacts.
+What does retention cover?|The scheduled job removes expired sessions and mailbox codes, old read notices and older messages.
+How does the audit trail differ from the timeline?|Audit records actor and operation across modules. History records events associated with a particular incident.
+How do upload checks work?|The API checks ownership or verification rights, size and a PNG, JPEG or PDF signature. Downloads use attachment disposition.
+Why do signature checks have limits?|A file can contain harmful content despite a matching header. A field deployment needs deeper scanning and isolation.
+What makes a report idempotent?|The user and request key identify one command. An identical replay returns the original record identifier.
+How is a changed replay handled?|The server compares the original command fingerprint with the new payload and rejects different content for the same key.
+How does the application detect stale edits?|An incident version supplied by the client must match the locked row before a lifecycle change.
+Why separate reports from incidents?|The source text stays intact while authorized reviewers can update category or severity on the working record.
+Which step follows verification?|An officer moves the case to Awaiting Assignment before a dispatcher can allocate a team.
+Can a closed report return to work?|An officer can reopen it. The report then returns to verification before reassignment.
+How does escalation work?|An authorized reviewer changes an active incident to Critical and the application records the event.
+Why keep merge history?|The decision may prove wrong. Keeping both sources supports audit and reversal.
+Which cases are eligible for merging?|Both must be verified or waiting for assignment. The source must have no active commitments or dependent merged reports.
+What does undo restore?|For a merge, the previous incident state returns. The relationship disappears while the timeline records the reversal.
+Which duplicate signals matter?|The score combines geographic proximity, elapsed time, text overlap and category agreement for active reports.
+Why does the score decay with time?|Nearby descriptions become less persuasive evidence of the same event as the interval between them grows.
+How does binary cosine similarity work?|Divide the count of shared unique terms by the square root of the product of both vocabulary sizes.
+Why can a high matching score be wrong?|Two unrelated emergencies can occur in the same location and share common words. The officer can keep both.
+What does a spatial index accelerate?|The GiST index supports spatial filtering of geography points in the PostGIS radius query.
+What coordinate order does the database expect?|ST_MakePoint takes longitude then latitude. Leaflet typically takes latitude then longitude.
+What units does ST_DWithin use here?|With geography points the threshold uses metres. The API multiplies the requested kilometres by 1,000.
+How does the desktop profile calculate distance?|It computes the Haversine great-circle distance using a spherical Earth approximation.
+Why are routes illustrative?|The schematic omits road closures, elevation and current hazards. It cannot establish safe travel.
+How are volunteer positions obtained?|A volunteer must explicitly share coordinates in the enrollment form. Resubmitting without consent clears the point.
+Why cluster markers?|Nearby points can obscure one another at low zoom. A cluster shows their count and expands with zoom.
+What does the geofence demonstrate?|Moving its centre changes which available sites fall inside the chosen radius.
+How does historical replay work?|The time slider moves a daily report window through historical creation times.
+What does the demand layer show?|The layer highlights warehouses where available units in a batch fall below the resource minimum.
+What determines team eligibility?|A team needs matching service, sufficient capacity, availability and no active assignment.
+How is ranking calculated?|Distance, previous workload and a penalty for insufficient capacity form the cost. Critical incidents double the distance weight.
+Why check a recommendation twice?|Team availability can change between viewing a recommendation and approving it.
+How does the database block double booking?|Unique active team and active case references constrain assignments. Locks serialize conflicting approvals.
+Why allow null active identifiers?|Completed assignments retain history while freeing the active uniqueness slots.
+What happens on reassignment?|The server ends the previous assignment and creates the approved replacement atomically.
+What happens on cancellation?|The server ends active commitments, releases reserved stock and returns the incident to the waiting state.
+What should happen after resolution?|The team becomes available and outstanding reservations are released. An officer can subsequently close the incident.
+What is greedy allocation?|Each step chooses an eligible team using only the current order or local score.
+What does minimum-cost matching optimize?|The experiment jointly chooses team and report pairs using distance, workload and priority weights, with dummy choices for unmet demand.
+How does priority affect the comparison?|A strategy can serve higher-priority cases while traveling farther. Both distance and points served must be reported.
+Why include a random baseline?|It estimates what selection without deliberate ranking can achieve within the same eligibility constraints.
+What is available batch stock?|Physical stock minus reserved units gives the amount available for another request.
+Why separate reservation and consumption?|A reservation holds units for later use. Consumption permanently reduces stock and resolves the hold.
+How does a transfer preserve quantity?|The transaction debits the source and credits the destination lot together. An error rolls back both changes.
+How does expiry affect availability?|The server rejects outgoing movement or consumption after expiry. Expired stock can still appear in physical counts.
+How does reconciliation work?|An operator records a physical count. The ledger stores the difference and the server protects reserved units.
+How does shelter check-in prevent overbooking?|A conditional update increments occupancy only when sufficient space remains and the shelter is open.
+How are families represented?|A fictional group label and size share an occupancy record with arrival and departure times.
+How does a volunteer finish a task?|The volunteer accepts the offer, checks in, marks progress and checks out. Checkout makes a participation certificate available.
+Which resources do donations represent?|A material campaign names a resource and a target quantity. Contributions and destinations supply its history.
+What does a QR code identify?|It contains the record type and identifier of a batch or donation. An operator must still confirm any stock change.
+What is TF-IDF?|Term frequency reflects usage within a report. Inverse document frequency reduces the weight of common terms.
+Why use logistic regression?|It trains quickly on sparse text and its feature coefficients help explain a predicted class.
+How are explanations generated?|For the selected class, positive feature contributions come from multiplying the input vector by the class coefficients.
+Why train two classifiers?|Disaster category and severity have different labels. A flood can have several severity levels.
+What triggers low-confidence review?|The service flags the report when either maximum class probability is below 0.55.
+What limits the confidence score?|It reflects the fitted model on a narrow synthetic distribution and lacks field calibration.
+How does the split reduce leakage?|Train, validation and test use distinct situation and urgency phrases. The vectorizer fits training text only.
+What is a confusion matrix?|Rows represent true labels and columns represent predictions. Off-diagonal cells count specific classification errors.
+What does precision measure?|Of all predictions for a class, precision is the proportion that belong to it.
+What does recall measure?|Of all actual members of a class, recall is the proportion the classifier finds.
+Why report macro F1?|It averages the harmonic mean of precision and recall separately across classes, giving each class equal weight.
+Why use a chronological forecast split?|Predicting a day with later observations would leak information unavailable at prediction time.
+How does ridge regression help?|An L2 penalty shrinks coefficients, which can stabilize fits when recent daily values move together.
+What does the moving average predict?|It forecasts the next day using the mean of the preceding seven observations.
+What does MAE measure?|The mean absolute error reports the typical absolute deviation in the original units.
+How does RMSE differ?|Squaring errors before averaging gives relatively more weight to large misses.
+What is the forecast range?|The next estimate plus or minus a recent error quantile forms an empirical range, clipped at zero below.
+Why mark sparse histories?|Few nonzero observations can yield deceptively small errors and weak evidence for future demand.
+How are browser sessions synchronized?|An after-commit WebSocket event invalidates cached queries. The clients fetch authorized state again.
+What happens if the socket disconnects?|The interface shows polling, refetches periodically and attempts to reconnect.
+Why use IndexedDB?|It can persist unconfirmed reports across a connection loss while the application shell remains cached separately.
+When does the offline queue delete a report?|Only a successful server response removes the pending record. Failure leaves it available for retry.
+How are database changes versioned?|Flyway applies ordered SQL migrations and checks their recorded history on startup.
+Why use Testcontainers?|A temporary PostGIS instance exercises production-specific migrations, geography queries and constraints in isolation.
+What did the concurrency test measure?|Two parallel requests targeted the same team. Exactly one succeeded and resolution freed the team.
+What does p95 latency mean?|About 95 percent of measured requests completed within that time. A short local run cannot predict production load.
+How does monitoring work?|Prometheus scrapes actuator metrics. Grafana reads those series to show application health and activity.
+Which question remains open?|Whether human coordinators complete the same scenarios faster than with spreadsheets requires a controlled participant study.

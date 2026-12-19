@@ -1,0 +1,64 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ResQNet | Flood exercise</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#142d40;font:15px system-ui}header,main{padding:0 5vw}header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{background:#10293c;color:white;min-height:68px;padding-block:12px}strong{font-size:23px;letter-spacing:-1px}strong span{color:#56dccb}small,label{font-size:12px;font-weight:650;letter-spacing:.4px}main{max-width:1500px;margin:28px auto}h1{font-size:30px;letter-spacing:-1px;margin:0}p{margin:6px 0;color:#536779}button,select,textarea{font:inherit;border:1px solid #cdd9df;border-radius:9px;padding:10px 14px;background:white;color:inherit;cursor:pointer}button:hover{border-color:#079482;background:#e2f6f2;color:#123}button:disabled{opacity:.55;cursor:default}.primary{background:#00786e;color:white;border:1px solid #00786e;font-weight:650}.grid,#metrics{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin:20px 0}#metrics{grid-template-columns:repeat(4,1fr)}section,dialog{border:1px solid #dae3e8;border-radius:15px;padding:20px;background:white;min-width:0}h2{margin:0 0 15px;font-size:18px}b.num{display:block;font-size:30px}svg{width:100%;display:block;border-radius:12px;margin:12px 0}text{font: bold 14px system-ui;fill:#17354d;text-anchor:middle}g{cursor:pointer}.pill{display:inline-block;border-radius:6px;background:#e2f5f0;color:#07695e;padding:4px 8px;font-size:12px;font-weight:650}.l0{background:#fee4e6;color:#ae233c}.l1{background:#fff0d8;color:#934c00}.case{width:100%;text-align:left;margin:5px 0;padding:13px;overflow-wrap:anywhere}.active{background:#eefaf8;border:1px solid teal}.case p{font-size:14px}#list{max-height:365px;overflow:auto}#detail{margin-top:12px;border-top:1px solid #ddd;padding-top:15px}#detail select{max-width:100%;margin:8px 0}#log{max-height:240px;overflow:auto}#log p,.team{padding:10px 0;border-bottom:1px solid #edf1f3;font-size:14px}dialog{width:min(95vw,460px);color:inherit}dialog::backdrop{background:#10293c88}label{display:block;margin:14px 0}label>*{display:block;width:100%;margin-top:6px;font-size:15px}#alert{color:#a23721}#filter{font-size:13px}#warn{color:#954d00}header small{color:#9aebdd} @media(max-width:850px){.grid{grid-template-columns:1fr}#metrics{grid-template-columns:1fr 1fr;gap:8px}section{padding:14px}h1{font-size:24px}}
+</style>
+<header><strong><span>✚</span> ResQNet</strong><small>TRAINING ONLY　 /　 FICTIONAL DISTRICT</small><span id=sync>Connecting…</span></header>
+<main><div class=row><div><h1>Flood response centre</h1><p>Riverbend district · Simulation only · No emergency services contacted</p></div><button class=primary onclick="document.getElementById('report').showModal();warning()">＋ New report</button></div>
+<p id=alert role=alert></p><div id=metrics></div>
+<div class=grid><div><section><div class=row><h2>Incident map</h2><button onclick="zone=-1;draw()">All zones</button></div>
+<svg viewBox="0 0 600 365" aria-label="Schematic district map with selectable zones">
+<defs><pattern id=blocks width=66 height=49 patternUnits=userSpaceOnUse patternTransform="rotate(-14)"><rect width=66 height=49 fill="#f9fbfc"/><rect width=61 height=44 rx=4 fill="#e4ebee"/><path d="M30 0V44" stroke="white" stroke-width="2"/></pattern></defs>
+<rect width="600" height="365" fill="url(#blocks)"/><path fill="#cde4d5" d="M0 198L103 172L150 287L0 329ZM397 0H600V56L470 93Z"/>
+<path fill="none" stroke="#9cd5ed" stroke-width="39" d="M-15 110Q216 230 302 134T650 220"/>
+<path fill="none" stroke="white" stroke-width="10" d="M0 305L600 85M135 0L239 365M400 0L377 365M0 48L600 315"/>
+<g id=pins></g></svg>
+<p id=caption></p><p>Numbers count active reports. Select a zone to filter the queue.</p></section>
+<section style="margin-top:16px"><h2>Response teams</h2><div id=teams></div></section></div>
+<div><section><div class=row><h2>Report queue</h2><select id=filter aria-label="Filter status" onchange="draw()"><option>Active</option><option>Open</option><option>Assigned</option><option>Resolved</option><option>All</option></select></div><div id=list></div><div id=detail></div></section>
+<section style="margin-top:16px"><h2>Activity history</h2><div id=log></div></section></div></div>
+<button onclick="if(confirm('Erase all exercise changes and restore the four sample reports?'))send({action:'reset'})">Reset exercise</button></main>
+<dialog id=report><form id=form><h2>New simulated report</h2><p>Use fictional details only.</p><label>Zone<select id=area></select></label><label>Service requested<select id=kind></select></label><label>Priority<select id=level></select></label><label>Situation<textarea required maxlength=160 rows=3 id=note></textarea></label><p id=warn></p><p id=error></p><div class=row><button type=button onclick="document.getElementById('report').close()">Cancel</button><button class=primary>Submit report</button></div></form></dialog>
+<script>
+const $=id=>document.getElementById(id),report=$('report'),areas=['Harbour','North Park','East Bank','Market','West End','South Gate'],points=[[82,78],[278,64],[500,107],[307,220],[90,251],[485,295]],kinds=['Rescue','Supplies','Transport'],levels=['Critical','High','Routine'],base=[1,5,4,3,0,5],team=t=>kinds[t>>1]+' '+(t%2+1),esc=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let s,zone=-1,selected
+for(let [key,items] of Object.entries({area:areas,kind:kinds,level:levels})){
+ $(key).innerHTML=items.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');$(key).onchange=warning
+}
+function warning(){
+ $('warn').textContent=s?.cases.some(c=>c.area==$('area').value&&c.kind==$('kind').value&&c.status!='Resolved')?'Possible duplicate. An active report requests the same service in this zone. Check before submitting.':''
+}
+function draw(){
+ if(!s)return
+ const active=s.cases.filter(c=>c.status!='Resolved'),busy=t=>active.find(c=>c.team===t),ts=base.map((_,i)=>i)
+ $('metrics').innerHTML=['Awaiting action','Critical active','Teams available','Resolved'].map((x,i)=>'<section><small>'+x+'</small><b class=num>'+[active.filter(c=>c.status=='Open').length,active.filter(c=>!c.level).length,ts.filter(t=>!busy(t)).length+'/6',s.cases.length-active.length][i]+'</b></section>').join('')
+ $('pins').innerHTML=points.map(([x,y],i)=>{
+ let a=active.filter(c=>c.area==i),color=['#c93853','#b66109','#00786e','#8497a4'][Math.min(3,...a.map(c=>c.level))]
+ return `<g transform="translate(${x} ${y})" onclick="zone=${i};draw()"><circle r="26" fill="${color}" opacity=".17"/><circle r="18" stroke="${i===zone?'#123':'white'}" stroke-width="3" fill="${color}"/><text y="5" style="fill:white">${a.length}</text><rect x="-54" y="24" width="108" height="23" fill="white" rx="6"/><text y="41">${areas[i]}</text></g>`
+ }).join('')
+ $('caption').innerHTML='<b>'+(areas[zone]||'All zones')+'</b>　'+levels.map((x,i)=>'<span class="pill l'+i+'">'+x+'</span>').join(' ')
+ $('teams').innerHTML=ts.map(t=>'<div class="row team">'+team(t)+' · '+areas[base[t]]+'<span class=pill>'+(busy(t)?'Assigned to '+areas[busy(t).area]:'Available')+'</span></div>').join('')
+ const f=$('filter').value,rows=s.cases.filter(c=>(zone==-1||c.area==zone)&&(f=='All'||(f=='Active'?c.status!='Resolved':c.status==f))).sort((a,b)=>a.level-b.level)
+ let c=rows.find(x=>x.id==selected)||rows[0];selected=c?.id
+ $('list').innerHTML=rows.map(x=>`<button class="case ${x==c?'active':''}" onclick="selected='${x.id}';draw()"><div class=row><b>${areas[x.area]} · ${kinds[x.kind]}</b><span class="pill l${x.level}">${levels[x.level]}</span></div><p>${esc(x.note)}</p><small>#${x.id}　 ${x.status}</small></button>`).join('')||'<p>No matching reports.</p>'
+ $('log').innerHTML=s.log.map(x=>'<p>'+x+'</p>').join('')||'<p>New exercise actions will appear here.</p>'
+ warning()
+ if(!c){$('detail').innerHTML='';return}
+ const dist=t=>Math.hypot(...points[base[t]].map((x,i)=>x-points[c.area][i]))
+ const options=ts.filter(t=>(t>>1)===c.kind&&!busy(t)).sort((a,b)=>dist(a)-dist(b))
+ $('detail').innerHTML='<b>'+areas[c.area]+' · #'+selected+'</b><br>'+(c.status=='Open'?options.length?`<p>Available teams ranked by straight-line distance on the diagram. Review before assigning.</p><select aria-label="Team" id=choice>${options.map(t=>'<option value="'+t+'">'+team(t)+' · '+areas[base[t]]+'</option>').join('')}</select> <button class=primary onclick="send({action:'assign',id:selected,team:+$('choice').value})">Approve assignment</button>`:'<p>All matching teams are busy.</p>':team(c.team)+'　'+(c.status=='Assigned'?`<button class=primary onclick="send({action:'close',id:selected})">Mark resolved</button>`:'Resolved'))
+}
+async function sync(p){
+ try{
+ let r=await fetch('/api',p?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...p,version:s.version})}:{})
+ if(!r.ok&&r.status!=409)throw Error()
+ let data=await r.json()
+ if(p&&r.ok){zone=-1;$('filter').value='Active';if(p.action=='report'){selected=data.cases[0].id;report.close();$('form').reset()}}
+ if(!s||data.version>s.version||p){if(!s||data.version>=s.version)s=data;draw()}
+ $('sync').textContent='● Connected'
+ if(p)$('alert').textContent=$('error').textContent=r.ok?'':'Exercise changed. Review the latest data and retry.'
+ }catch{$('sync').textContent='Disconnected';if(p)$('alert').textContent=$('error').textContent='Update unconfirmed. Check server and report list.'}
+}
+function send(p){sync(p)}
+$('form').onsubmit=e=>{e.preventDefault();if(!$('note').value.trim())return;send({action:'report',area:+$('area').value,kind:+$('kind').value,level:+$('level').value,note:$('note').value})}
+sync();setInterval(()=>sync(),2000)
+</script></html>

@@ -1,0 +1,39 @@
+name: Verify simulation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 21, cache: maven}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: npm --prefix frontend ci && npm --prefix frontend run build && npm --prefix frontend test
+      - run: mvn -B -f backend/pom.xml verify
+      - run: pip install -r ai-service/requirements.txt && python -m pytest ai-service && pip check
+      - run: npm --prefix frontend audit --audit-level=critical
+      - run: cd legacy/ResQNet && python -B -m unittest -v
+      - run: cd frontend && node diagrams.mjs
+      - run: docker compose -p resqnetauditclean -f docker-compose.yml -f testing/audit/compose.yml up --build -d --wait --wait-timeout 300
+      - run: cd frontend && npx playwright install --with-deps chromium && npm run e2e -- operations.spec.ts && npm run e2e -- forms.spec.ts navigation.spec.ts review.spec.ts roles.spec.ts
+        env:
+          BASE_URL: http://127.0.0.1:15174
+      - run: python testing/audit/contracts.py --final --clean && python testing/audit/runtime.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ResQNet
+          path: |
+            backend/target/*.jar
+            backend/target/surefire-reports/*.xml
+            frontend/dist
+            ai-service/artifacts/metrics.json
+            documentation/screenshots
+            testing/evidence
+      - if: always()
+        run: docker compose -p resqnetauditclean -f docker-compose.yml -f testing/audit/compose.yml down

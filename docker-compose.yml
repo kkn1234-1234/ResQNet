@@ -1,0 +1,82 @@
+name: resqnet
+x-log: &logs
+  driver: local
+  options: {max-size: "10m", max-file: "3"}
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    environment:
+      POSTGRES_DB: resqnet
+      POSTGRES_USER: exercise
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-demo-postgres-only}
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U exercise -d resqnet"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+    logging: *logs
+  ai:
+    build: {context: ., dockerfile: ai-service/Dockerfile}
+    ports: ["127.0.0.1:8044:8044"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request;urllib.request.urlopen('http://127.0.0.1:8044/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+    logging: *logs
+  api:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    depends_on:
+      db: {condition: service_healthy}
+    ports: ["127.0.0.1:8043:8043"]
+    environment:
+      BIND: 0.0.0.0
+      DB_URL: jdbc:postgresql://db:5432/resqnet
+      DB_USER: exercise
+      DB_PASSWORD: ${DB_PASSWORD:-demo-postgres-only}
+      SPATIAL: ",classpath:db/postgis"
+      AI_URL: http://ai:8044
+      FEEDS: ${FEEDS:-false}
+      SMS_OUTBOX: ${SMS_OUTBOX:-false}
+      DEMO: ${DEMO:-true}
+      DATASET: ${DATASET:-quick}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-Riverbend!42}
+      SECURE_COOKIE: ${SECURE_COOKIE:-false}
+      MATCH_THRESHOLD: ${MATCH_THRESHOLD:-0.57}
+      RETENTION_DAYS: ${RETENTION_DAYS:-30}
+    volumes: ["mail:/app/.local"]
+    healthcheck:
+      test: ["CMD","curl","-f","http://localhost:8043/actuator/health"]
+      interval: 8s
+      retries: 20
+    logging: *logs
+  web:
+    build: {context: ., dockerfile: frontend/Dockerfile}
+    depends_on:
+      api: {condition: service_healthy}
+    ports: ["127.0.0.1:5174:80"]
+    healthcheck:
+      test: ["CMD","wget","-qO-","http://127.0.0.1/"]
+      interval: 10s
+      retries: 6
+    logging: *logs
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes: ["./infrastructure/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["127.0.0.1:19091:9090"]
+    logging: *logs
+  grafana:
+    image: grafana/grafana:12.1.1
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-demo-grafana-only}
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    volumes:
+      - ./infrastructure/monitoring/provisioning:/etc/grafana/provisioning:ro
+      - ./infrastructure/monitoring/boards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:3001:3000"]
+    logging: *logs
+volumes:
+  pg:
+  mail:

@@ -1,0 +1,27 @@
+{
+  "http://127.0.0.1:5174/": 200,
+  "http://127.0.0.1:8043/actuator/health": 200,
+  "http://127.0.0.1:8043/swagger-ui/index.html": 200,
+  "http://127.0.0.1:8044/docs": 200,
+  "http://127.0.0.1:8044/health": 200,
+  "http://127.0.0.1:19091/api/v1/targets": 200,
+  "prometheus_target": "up",
+  "http://127.0.0.1:3001/api/health": 200,
+  "grafana_dashboard": 200,
+  "signed_in_as": "analyst",
+  "active_database_reports": 40,
+  "forecast_series": [
+    "Incidents",
+    "Consumption",
+    "Food",
+    "Water",
+    "Occupancy",
+    "Volunteers"
+  ],
+  "offline_feeds": [
+    "Disabled",
+    "Disabled",
+    "Disabled"
+  ],
+  "logged_out": true
+}

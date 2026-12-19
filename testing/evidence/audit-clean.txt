@@ -1,0 +1,14 @@
+Extracted source with separate virtual environment and node_modules. Setup.ps1 and RunTests.ps1.
+added 324 packages in 41s
+[INFO] BUILD SUCCESS
+✓ built in 14.82s
+Ran 5 tests in 0.141s
+OK
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.171 s -- in in.resqnet.NotificationTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 42.94 s -- in in.resqnet.SpatialTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.545 s -- in in.resqnet.WorkflowTest
+[INFO] Tests run: 27, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+5 passed, 1 warning in 5.66s
+Tests  7 passed (7)

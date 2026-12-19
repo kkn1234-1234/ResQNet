@@ -1,0 +1,1309 @@
+{
+  "checks": 245,
+  "failed": [
+    "No historical team over capacity",
+    "No impossible timeline step",
+    "citizen / report ",
+    "citizen / report ",
+    "citizen / report ",
+    "admin / scenario ",
+    "shelter / supplies ",
+    "officer / approveOrg ",
+    "officer / verifyVolunteer ",
+    "dispatch / member ",
+    "volunteer / message ",
+    "admin / message ",
+    "citizen POST cases/47/file",
+    "Citizen cannot see volunteer coordinates",
+    "AI /classify validation 422",
+    "AI /forecast validation 422"
+  ],
+  "actions": [
+    "account",
+    "announce",
+    "approveOrg",
+    "assign",
+    "availability",
+    "batch",
+    "campaign",
+    "cancel",
+    "checkin",
+    "checkout",
+    "consume",
+    "distribute",
+    "donate",
+    "duty",
+    "enroll",
+    "escalate",
+    "member",
+    "message",
+    "move",
+    "offer",
+    "organization",
+    "permission",
+    "profile",
+    "read",
+    "reassign",
+    "relate",
+    "release",
+    "report",
+    "request",
+    "resource",
+    "review",
+    "scenario",
+    "shelter",
+    "supplier",
+    "supplies",
+    "task",
+    "team",
+    "transition",
+    "verifyVolunteer",
+    "warehouse"
+  ],
+  "paths": [
+    "GET cases/47",
+    "GET feeds",
+    "GET files/2",
+    "GET forecast",
+    "GET near?lat=16.314&lng=80.45&km=1",
+    "GET near?lat=95&lng=80&km=30",
+    "GET state",
+    "POST auth/confirm",
+    "POST auth/forgot",
+    "POST auth/login",
+    "POST auth/logout",
+    "POST auth/refresh",
+    "POST auth/register",
+    "POST cases/47/file",
+    "POST classify",
+    "POST command",
+    "POST totp"
+  ],
+  "assertions": [
+    {
+      "check": "Fresh Flyway migration history",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "No historical team over capacity",
+      "outcome": "FAIL",
+      "observed": ""
+    },
+    {
+      "check": "No impossible timeline step",
+      "outcome": "FAIL",
+      "observed": ""
+    },
+    {
+      "check": "guest GET state",
+      "outcome": "PASS",
+      "observed": "401"
+    },
+    {
+      "check": "admin POST auth/login",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "admin GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "admin identity, sensitive keys and visibility",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "officer POST auth/login",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "officer GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "officer identity, sensitive keys and visibility",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "officer / announce ",
+      "outcome": "PASS",
+      "observed": "403"
+    },
+    {
+      "check": "dispatch POST auth/login",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "dispatch GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "dispatch identity, sensitive keys and visibility",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "dispatch / announce ",
+      "outcome": "PASS",
+      "observed": "403"
+    },
+    {
+      "check": "leader POST auth/login",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "leader GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "leader identity, sensitive keys and visibility",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "leader / announce ",
+      "outcome": "PASS",
+      "observed": "403"
+    },
+    {
+      "check": "volunteer POST auth/login",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "volunteer GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "volunteer identity, sensitive keys and visibility",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "volunteer / announce ",
+      "outcome": "PASS",
+      "observed": "403"
+    },
+    {
+      "check": "ngo POST auth/login",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "ngo GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "ngo identity, sensitive keys and visibility",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "ngo / announce ",
+      "outcome": "PASS",
+      "observed": "403"
+    },
+    {
+      "check": "shelter POST auth/login",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "shelter GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "shelter identity, sensitive keys and visibility",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "shelter / announce ",
+      "outcome": "PASS",
+      "observed": "403"
+    },
+    {
+      "check": "citizen POST auth/login",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "citizen GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "citizen identity, sensitive keys and visibility",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "citizen / announce ",
+      "outcome": "PASS",
+      "observed": "403"
+    },
+    {
+      "check": "warehouse POST auth/login",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "warehouse GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "warehouse identity, sensitive keys and visibility",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "warehouse / announce ",
+      "outcome": "PASS",
+      "observed": "403"
+    },
+    {
+      "check": "analyst POST auth/login",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "analyst GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "analyst identity, sensitive keys and visibility",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "analyst / announce ",
+      "outcome": "PASS",
+      "observed": "403"
+    },
+    {
+      "check": "analyst / report ",
+      "outcome": "PASS",
+      "observed": "403"
+    },
+    {
+      "check": "citizen POST auth/refresh",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest POST auth/register",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest POST auth/login",
+      "outcome": "PASS",
+      "observed": "403"
+    },
+    {
+      "check": "admin / account ",
+      "outcome": "PASS",
+      "observed": "409"
+    },
+    {
+      "check": "guest POST auth/confirm",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest POST auth/confirm",
+      "outcome": "PASS",
+      "observed": "404"
+    },
+    {
+      "check": "admin / account ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest POST auth/login",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest POST auth/forgot",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest POST auth/confirm",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest GET state",
+      "outcome": "PASS",
+      "observed": "401"
+    },
+    {
+      "check": "guest POST auth/login",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest POST totp",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest POST totp",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest POST auth/logout",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest POST auth/login",
+      "outcome": "PASS",
+      "observed": "401"
+    },
+    {
+      "check": "guest POST auth/login",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest POST totp",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "admin / account ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest GET state",
+      "outcome": "PASS",
+      "observed": "401"
+    },
+    {
+      "check": "admin / account ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest POST auth/login",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "admin / permission ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "citizen GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "Permission change effective on next read",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "admin / permission ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "citizen / message ",
+      "outcome": "PASS",
+      "observed": "403"
+    },
+    {
+      "check": "guest / profile ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "citizen / report  invalid people",
+      "outcome": "PASS",
+      "observed": "400"
+    },
+    {
+      "check": "citizen / report  invalid severity",
+      "outcome": "PASS",
+      "observed": "400"
+    },
+    {
+      "check": "citizen / report  invalid category",
+      "outcome": "PASS",
+      "observed": "400"
+    },
+    {
+      "check": "citizen / report  invalid service",
+      "outcome": "PASS",
+      "observed": "400"
+    },
+    {
+      "check": "citizen / report  invalid lat",
+      "outcome": "PASS",
+      "observed": "400"
+    },
+    {
+      "check": "citizen / report  invalid lng",
+      "outcome": "PASS",
+      "observed": "400"
+    },
+    {
+      "check": "citizen / report  invalid description",
+      "outcome": "PASS",
+      "observed": "400"
+    },
+    {
+      "check": "citizen / report  invalid description",
+      "outcome": "FAIL",
+      "observed": "200"
+    },
+    {
+      "check": "citizen / report  invalid district",
+      "outcome": "FAIL",
+      "observed": "200"
+    },
+    {
+      "check": "citizen / report ",
+      "outcome": "FAIL",
+      "observed": "200"
+    },
+    {
+      "check": "admin / scenario ",
+      "outcome": "FAIL",
+      "observed": "200"
+    },
+    {
+      "check": "shelter / supplies ",
+      "outcome": "FAIL",
+      "observed": "200"
+    },
+    {
+      "check": "officer / approveOrg ",
+      "outcome": "FAIL",
+      "observed": "200"
+    },
+    {
+      "check": "officer / verifyVolunteer ",
+      "outcome": "FAIL",
+      "observed": "200"
+    },
+    {
+      "check": "dispatch / member ",
+      "outcome": "FAIL",
+      "observed": "200"
+    },
+    {
+      "check": "volunteer / message ",
+      "outcome": "FAIL",
+      "observed": "200"
+    },
+    {
+      "check": "admin / message ",
+      "outcome": "FAIL",
+      "observed": "200"
+    },
+    {
+      "check": "citizen / report ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "citizen / report ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "Accepted replay returns same id",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "citizen / report ",
+      "outcome": "PASS",
+      "observed": "409"
+    },
+    {
+      "check": "citizen / report ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "admin GET cases/47",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "Duplicate and eligible team",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "guest GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "Locale and district delivery",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "citizen POST cases/47/file",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "officer GET files/2",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "Download equals upload",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "analyst GET files/2",
+      "outcome": "PASS",
+      "observed": "403"
+    },
+    {
+      "check": "citizen POST cases/47/file",
+      "outcome": "PASS",
+      "observed": "400"
+    },
+    {
+      "check": "citizen POST cases/47/file",
+      "outcome": "PASS",
+      "observed": "413"
+    },
+    {
+      "check": "citizen POST cases/47/file",
+      "outcome": "FAIL",
+      "observed": "200"
+    },
+    {
+      "check": "officer POST classify",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "admin GET cases/47",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "Advice persisted for human decision",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "officer POST classify",
+      "outcome": "PASS",
+      "observed": "400"
+    },
+    {
+      "check": "analyst GET near?lat=95&lng=80&km=30",
+      "outcome": "PASS",
+      "observed": "400"
+    },
+    {
+      "check": "analyst GET near?lat=16.314&lng=80.45&km=1",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "Spatial zero-distance result",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "analyst GET feeds",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "All source fallbacks",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "officer / transition Under Verification",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "officer / transition Verified",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "officer / transition Awaiting Assignment",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "officer / transition Under Verification",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "officer / transition Verified",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "officer / transition Awaiting Assignment",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "officer / relate Link",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "officer / relate Undo",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "officer / relate Separate",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "officer / relate Undo",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "officer / relate Merge",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "officer / relate Undo",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "officer / review ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "officer / escalate ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "dispatch / assign ",
+      "outcome": "PASS",
+      "observed": "409"
+    },
+    {
+      "check": "dispatch / assign ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "dispatch / assign ",
+      "outcome": "PASS",
+      "observed": "409"
+    },
+    {
+      "check": "leader / transition In Progress",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "dispatch / reassign ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "leader / transition In Progress",
+      "outcome": "PASS",
+      "observed": "403"
+    },
+    {
+      "check": "dispatch / cancel ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "dispatch / team ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "admin GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "dispatch / member ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "dispatch / availability ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "dispatch / assign ",
+      "outcome": "PASS",
+      "observed": "409"
+    },
+    {
+      "check": "dispatch / availability ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "dispatch / assign ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "leader / message ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "leader / message ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest / enroll ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "admin GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "Private contact excluded",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "citizen GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "Citizen cannot see volunteer coordinates",
+      "outcome": "FAIL",
+      "observed": ""
+    },
+    {
+      "check": "guest / enroll ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "admin GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "Consent withdrawn",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "officer / verifyVolunteer ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest / duty ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "dispatch / offer ",
+      "outcome": "PASS",
+      "observed": "404"
+    },
+    {
+      "check": "guest / duty ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "dispatch / offer ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "volunteer / task Accepted",
+      "outcome": "PASS",
+      "observed": "403"
+    },
+    {
+      "check": "guest / task Rejected",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "dispatch / offer ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "volunteer / task Accepted",
+      "outcome": "PASS",
+      "observed": "403"
+    },
+    {
+      "check": "guest / task Accepted",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest / task Checked in",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest / task In progress",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest / task Checked out",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "shelter / shelter ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "admin GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "shelter / supplies ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "shelter / checkin ",
+      "outcome": "PASS",
+      "observed": "409"
+    },
+    {
+      "check": "shelter / supplies ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "Concurrent shelter limit",
+      "outcome": "PASS",
+      "observed": "[200, 409]"
+    },
+    {
+      "check": "shelter GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "shelter / checkout ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "shelter / checkout ",
+      "outcome": "PASS",
+      "observed": "404"
+    },
+    {
+      "check": "warehouse / warehouse ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "warehouse / resource ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "warehouse / supplier ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "admin GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "warehouse / batch ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "warehouse / batch ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "admin GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "warehouse / move Out",
+      "outcome": "PASS",
+      "observed": "409"
+    },
+    {
+      "check": "warehouse / move In",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "warehouse / move Out",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "warehouse / move Transfer",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "warehouse / move Reconcile",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "shelter / request ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "admin GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "warehouse / move Fulfill",
+      "outcome": "PASS",
+      "observed": "409"
+    },
+    {
+      "check": "warehouse / move Fulfill",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "warehouse / move Reserve",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "admin GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "warehouse / release ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "warehouse / move Reserve",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "admin GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "warehouse / consume ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "warehouse / move Reserve",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "admin GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "leader / transition In Progress",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "leader / transition Resolved",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "officer / transition Closed",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "officer / transition Reopened",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "admin GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "Transfer and consumption reconciliation",
+      "outcome": "PASS",
+      "observed": "[18, 0]"
+    },
+    {
+      "check": "ngo / organization ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "admin GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "ngo / campaign ",
+      "outcome": "PASS",
+      "observed": "409"
+    },
+    {
+      "check": "officer / approveOrg ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "ngo / campaign ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "admin GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "citizen / donate ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "admin GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "ngo / distribute ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "ngo / distribute ",
+      "outcome": "PASS",
+      "observed": "409"
+    },
+    {
+      "check": "admin / announce ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest / read ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "Unread state",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "admin GET state",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "Local outbox for both channels",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "admin / scenario ",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "analyst GET forecast",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "Six finite forecast series",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "No stock invariant violations",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "Shelter ledger agrees",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "Unique active team and case",
+      "outcome": "PASS",
+      "observed": ""
+    },
+    {
+      "check": "AI /classify validation 422",
+      "outcome": "FAIL",
+      "observed": "200"
+    },
+    {
+      "check": "AI /classify validation 422",
+      "outcome": "PASS",
+      "observed": "422"
+    },
+    {
+      "check": "AI /forecast validation 422",
+      "outcome": "PASS",
+      "observed": "422"
+    },
+    {
+      "check": "AI /forecast validation 200",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "AI /forecast validation 422",
+      "outcome": "FAIL",
+      "observed": "200"
+    },
+    {
+      "check": "AI /classify validation 200",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "admin POST auth/logout",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "officer POST auth/logout",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "dispatch POST auth/logout",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "leader POST auth/logout",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "volunteer POST auth/logout",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "ngo POST auth/logout",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "shelter POST auth/logout",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "citizen POST auth/logout",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "warehouse POST auth/logout",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "analyst POST auth/logout",
+      "outcome": "PASS",
+      "observed": "200"
+    },
+    {
+      "check": "guest POST auth/logout",
+      "outcome": "PASS",
+      "observed": "200"
+    }
+  ]
+}

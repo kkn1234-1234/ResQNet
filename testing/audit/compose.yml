@@ -1,0 +1,18 @@
+# Use with -p resqnetaudit -f docker-compose.yml -f testing/audit/compose.yml
+services:
+  api:
+    environment:
+      WEB_ORIGIN: http://127.0.0.1:15174
+      SMS_OUTBOX: "true"
+      DEMO: "true"
+      DATASET: quick
+      FEEDS: "false"
+    ports: !override ["127.0.0.1:18043:8043"]
+  ai:
+    ports: !override ["127.0.0.1:18044:8044"]
+  web:
+    ports: !override ["127.0.0.1:15174:80"]
+  prometheus:
+    ports: !override ["127.0.0.1:19092:9090"]
+  grafana:
+    ports: !override ["127.0.0.1:13001:3000"]

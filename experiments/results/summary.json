@@ -1,0 +1,84 @@
+{
+  "performance": {
+    "count": 120,
+    "concurrency": 4,
+    "seconds": 0.94,
+    "rps": 127.71,
+    "median": 30.54,
+    "p95": 48.2,
+    "incidents": 48
+  },
+  "allocation": {
+    "List order": {
+      "ms": 0.0982,
+      "utilization": 1.0,
+      "unfilled": 14.0,
+      "priority": 13.0,
+      "km": 173.0964,
+      "collisions": 0.0,
+      "skippedBusy": 18.0
+    },
+    "Random": {
+      "ms": 0.1277,
+      "utilization": 1.0,
+      "unfilled": 14.0,
+      "priority": 13.0,
+      "km": 149.4183,
+      "collisions": 0.0,
+      "skippedBusy": 16.0
+    },
+    "Nearest": {
+      "ms": 0.1367,
+      "utilization": 1.0,
+      "unfilled": 14.0,
+      "priority": 13.0,
+      "km": 123.9741,
+      "collisions": 0.0,
+      "skippedBusy": 16.0
+    },
+    "Weighted": {
+      "ms": 0.1496,
+      "utilization": 1.0,
+      "unfilled": 14.0,
+      "priority": 14.0,
+      "km": 147.2312,
+      "collisions": 0.0,
+      "skippedBusy": 17.0
+    },
+    "Minimum cost": {
+      "ms": 0.2324,
+      "utilization": 1.0,
+      "unfilled": 14.0,
+      "priority": 15.0,
+      "km": 146.0351,
+      "collisions": 0.0,
+      "skippedBusy": null
+    }
+  },
+  "duplicates": {
+    "exact": {
+      "tp": 1,
+      "tn": 3,
+      "fn": 3,
+      "fp": 1
+    },
+    "flag": {
+      "tp": 4,
+      "tn": 2,
+      "fn": 0,
+      "fp": 2
+    }
+  },
+  "forecast": {
+    "ridge": {
+      "mae": 0.9977959854638145,
+      "rmse": 1.1805242740382085,
+      "smape": 1.7110969575770683
+    },
+    "movingAverage": {
+      "mae": 4.606122448979595,
+      "rmse": 5.384474495962227,
+      "smape": 7.964473995637358
+    }
+  }
+}
