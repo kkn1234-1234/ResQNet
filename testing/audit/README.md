@@ -21,4 +21,6 @@ The simulator and form tests run only on the isolated URL. A standard desktop ru
 
 For a new experiment, run `.venv/Scripts/python experiments/evaluate.py --audit` after the clean stack starts and before the contract exercise. The script requires the six unassigned seed teams. It creates nine synthetic reports, replaces recorded results and regenerates two charts. Response times and incident counts vary. Rebuild the report and slides with the resulting measurements before releasing new evidence.
 
-Run `python testing/audit/check_evidence.py` in the assembled release workspace with deliverables present. The additional --compare-clean switch is for the build workstation and requires the saved extraction path. The source archive excludes generated deliverables, environments and private logs. Use the separately shipped office files and manifest for an independent comparison.
+Run `python testing/audit/check_evidence.py` from the project root to check the audit evidence, links, diagrams and experiment results. In a source checkout, it reports when Office checks are skipped. It checks the academic report and presentation under `deliverables/` when available. If neither file is present, it can read both directly from `ResQNet_Complete_Submission_Package.zip` in that folder. The separate Windows guide is excluded from the academic media checks.
+
+The additional `--compare-clean` switch is for the build workstation and requires the saved extraction path. The source archive excludes generated deliverables, environments and private logs.

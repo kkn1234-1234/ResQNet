@@ -24,7 +24,7 @@ The audit retained the original archive, checked the earlier release and backed 
 |AI and comparisons|1,188 synthetic English examples. Category macro F1 1.000 and severity 0.991 on 108 test examples. Four true and two false duplicate flags on eight pairs. Ridge MAE 0.998 and moving average MAE 4.606 on the separate synthetic series.|[Model limits](documentation/Model.md), [raw measurements](experiments/results/observations.json)|
 |Delivery|Nine PDFs with 29 pages, one report DOCX, ten slides with speaker notes, 100 viva answers, nine image assets and fourteen editable DOT/SVG pairs. Checked office media against source images, measured values, local links and package structure.|[Evidence checker](testing/audit/check_evidence.py), [release checker](scripts/check_release.py)|
 
-The five automated suites contain 60 passing test cases. Repeated runs, contract assertions, route visits and load requests are excluded from this total. Earlier evidence files describe development runs. The audit files linked above take precedence.
+The five automated suites contained 60 passing test cases at the time of this audit. Repeated runs, contract assertions, route visits and load requests are excluded from this total. The links above point to the evidence for this audit.
 
 ## Corrections verified
 

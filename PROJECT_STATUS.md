@@ -2,6 +2,8 @@
 
 ## 20 December 2026 • GitHub Actions
 
+The [full workflow passed on the authentication fix](https://github.com/kkn1234-1234/ResQNet/actions/runs/50596044864). Repository cleanup removed eleven superseded test and service snapshots. The final audit evidence remains under `testing/evidence/`. The release checker uses those results, and the evidence checker can verify the academic report and presentation directly from the private submission ZIP.
+
 The project is public on [GitHub](https://github.com/kkn1234-1234/ResQNet). The frontend audit passed after the Vitest upgrade and removal of an unused presentation dependency. The subsequent role test stopped at the citizen dashboard.
 
 In an isolated reproduction, 26 previous authentication requests plus seven sign-in and sign-out pairs used all 40 requests in a single minute. The citizen sign-in received HTTP 429. The API now reports the remaining wait in `Retry-After`. The role test honors that delay once and checks the HTTP status for each sign-in and sign-out before checking the page. The request limit and dashboard assertions are unchanged.

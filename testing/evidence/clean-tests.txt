@@ -1,8 +1,0 @@
-Ran 5 tests in 0.154s
-OK
-[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 73.77 s -- in in.resqnet.SpatialTest
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.726 s -- in in.resqnet.WorkflowTest
-[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
-[INFO] BUILD SUCCESS
-3 passed, 1 warning in 21.81s
-      Tests  3 passed (3)

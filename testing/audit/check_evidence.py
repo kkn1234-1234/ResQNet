@@ -1,6 +1,7 @@
 """Check the internal consistency of the local release. No application writes."""
 from pathlib import Path
 from hashlib import sha256
+from io import BytesIO
 from zipfile import ZipFile
 import re, json, sys, xml.etree.ElementTree as ET
 
@@ -51,16 +52,28 @@ for row in obs["allocation"]:
     assert len(pairs)+row["unfilled"]==len(obs["reports"])==20
 assert len(obs["latency_ms"])==metrics["performance"]["count"]==120
 assets={digest(p.read_bytes()) for folder in ["documentation/screenshots","experiments/results"] for p in Path(folder).glob("*.png")}
-for file in Path("deliverables").glob("*.???x"):
-    with ZipFile(file) as z:
+print("Verified test summaries, trace IDs, local links, diagrams and experiment constraints.")
+
+# The Windows guide and unrelated Office documents have different media requirements.
+release = Path("deliverables")
+office = {"ResQNet_Final_Project_Report.docx": 4, "ResQNet_Professional_Presentation.pptx": 6}
+documents = {name: release / name for name in office if (release / name).is_file()}
+submission = release / "ResQNet_Complete_Submission_Package.zip"
+if not documents and submission.is_file():
+    with ZipFile(submission) as bundle:
+        documents = {name: BytesIO(bundle.read(name)) for name in office}
+for name, source in documents.items():
+    with ZipFile(source) as z:
         media=[k for k in z.namelist() if "/media/" in k]
-        assert len(media)==(6 if file.suffix==".pptx" else 4)
+        assert len(media)==office[name], name
         assert all(digest(z.read(k)) in assets for k in media)
         texts=" ".join(" ".join(ET.fromstring(z.read(k)).itertext()) for k in z.namelist() if k.endswith(".xml"))
         for metric in ["median","p95"]:
             value=format(metrics["performance"][metric],".2f")
-            assert value in texts,(file,value)
-print("Verified test summaries, trace IDs, local links, diagrams, experiment constraints and office media.")
+            assert value in texts,(name,value)
+        print("Verified media and metrics in", name)
+if not documents:
+    print("Office checks skipped. No academic report, presentation or submission ZIP supplied.")
 if "--compare-clean" in sys.argv:
     other=Path(load(".local/audit/extracted.txt").strip()).resolve()
     assert other.is_relative_to(Path(".local/audit").resolve())

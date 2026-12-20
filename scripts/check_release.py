@@ -63,8 +63,16 @@ with ZipFile(out / outer) as bundle:
                 assert not any("artifacts/" in m for m in members)
                 for m in members:
                     assert z.read(m) == Path(m).read_bytes(), m
-                with ZipFile(BytesIO(z.read("ResQNet.zip"))) as legacy:
+                # The intake ZIP includes a private proposal. Only its application
+                # files need a second, unpacked copy in the public source tree.
+                original = z.read("ResQNet.zip")
+                assert sha256(original).hexdigest() == (
+                    "fc5ab4d331e7e5ae280c15fe9489b4cbd708c5bd366a32fb0f44344698496038"
+                ), "Original archive differs from the intake hash in PROJECT_STATUS.md"
+                with ZipFile(BytesIO(original)) as legacy:
                     for m in inspect(legacy):
+                        if m == "ResQNet_Proposal.pdf" and "legacy/" + m not in members:
+                            continue
                         assert legacy.read(m) == z.read("legacy/" + m)
             elif "Technical_Diagrams" in name:
                 assert len([p for p in members if p.endswith(".svg")]) == 14
@@ -76,8 +84,13 @@ with ZipFile(out / outer) as bundle:
             elif "Database_Scripts" in name:
                 assert len([p for p in members if p.endswith(".sql")]) == 4
             elif "Experiment_Results" in name:
-                assert {"testing/evidence/k6.txt", "experiments/results/observations.json",
-                        "testing/evidence/runtime.json", "testing/evidence/contract-audit.json", "testing/evidence/routes.json", "testing/evidence/audit-browser.txt", "testing/evidence/all-browser.txt", "experiments/results/summary.json"}.issubset(members)
+                assert {
+                    "experiments/results/observations.json", "experiments/results/summary.json",
+                    "testing/evidence/audit-clean.txt", "testing/evidence/audit-browser.txt",
+                    "testing/evidence/audit-k6.txt", "testing/evidence/contract-baseline.json",
+                    "testing/evidence/contract-upgrade.json", "testing/evidence/contract-audit.json",
+                    "testing/evidence/routes.json", "testing/evidence/runtime.json",
+                }.issubset(members)
             print(name, len(members), "files passed")
-print("18 SHA-256 hashes verified. Original prototype matches all archived members.")
+print("18 release hashes, the original archive and the unpacked prototype files verified.")
 print("Submission SHA-256", checks[outer])

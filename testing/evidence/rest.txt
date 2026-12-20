@@ -1,5 +1,0 @@
-PASS ten roles, account data isolation and protected command
-PASS verification, approval, refresh, reset, TOTP and logout
-PASS attachment validation and access, prediction, six forecasts and radius
-PASS volunteer offer to checkout and communication
-PASS transfer, reserve, consume, stock limits, shelter, donation and distribution

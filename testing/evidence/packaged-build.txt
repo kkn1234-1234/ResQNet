@@ -1,6 +1,0 @@
-✓ built in 6.25s
-      Tests  3 passed (3)
-[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0
-[INFO] BUILD SUCCESS
-3 passed, 1 warning in 1.98s
-RELEASE BUILD VERIFIED
