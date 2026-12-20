@@ -31,4 +31,6 @@ Reports need a supported district, assistance and 5 to 2,000 description charact
 
 Session absence returns 401, forbidden operations 403, malformed values 400, conflicts 409, throttled login requests 429 and unavailable inference 503. An authenticated WebSocket at /events signals committed changes. It contains only a refresh instruction. Refetch the authorized snapshot. Socket loss triggers periodic reads.
 
+All POST requests under `/api/auth/` share a limit of 40 per source address per clock minute. Behind the web proxy, different browser sessions can share that address. A 429 response includes `Retry-After` in whole seconds until the next minute. Wait that long before trying again. Check credentials or permissions separately for 401 and 403 responses.
+
 The AI service exposes GET /health, POST /classify with text, and POST /forecast with one to ten named series of 28 to 180 finite, nonnegative daily numbers up to 10¹². Classification accepts 1 to 2,000 characters after trimming. It receives no login credentials.

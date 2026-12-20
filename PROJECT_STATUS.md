@@ -1,5 +1,13 @@
 # ResQNet • continuation log
 
+## 20 December 2026 • GitHub Actions
+
+The project is public on [GitHub](https://github.com/kkn1234-1234/ResQNet). The frontend audit passed after the Vitest upgrade and removal of an unused presentation dependency. The subsequent role test stopped at the citizen dashboard.
+
+In an isolated reproduction, 26 previous authentication requests plus seven sign-in and sign-out pairs used all 40 requests in a single minute. The citizen sign-in received HTTP 429. The API now reports the remaining wait in `Retry-After`. The role test honors that delay once and checks the HTTP status for each sign-in and sign-out before checking the page. The request limit and dashboard assertions are unchanged.
+
+The Java regression test covers the 40-request boundary, separate addresses and the minute rollover. See the [workflow runs](https://github.com/kkn1234-1234/ResQNet/actions/workflows/verify.yml) for results by commit.
+
 ## 19 December 2026 • GitHub preparation and Windows guide
 
 ResQNet now has its own local Git boundary. The parent repository was left alone. No remote, commit or push was configured. The original proposal documents, brief, ZIP, earlier submissions and local build evidence are kept separately. The earlier release passed its 18-file checksum check before and after relocation. The current working tree is a newer revision of the source.

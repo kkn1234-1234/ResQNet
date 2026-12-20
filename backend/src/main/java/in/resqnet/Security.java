@@ -11,7 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.security.*;
 import java.util.*;
-import java.util.concurrent.*;
+import java.util.function.LongSupplier;
 import org.jboss.aerogear.security.otp.Totp;
 import org.jboss.aerogear.security.otp.api.Base32;
 import org.springframework.beans.factory.annotation.Value;
@@ -34,6 +34,29 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Configuration
 class Security {
+
+  static final class AuthWindow {
+
+    private final LongSupplier clock;
+    private final Map<String, Integer> hits = new HashMap<>();
+    private long minute = -1;
+
+    AuthWindow(LongSupplier clock) {
+      this.clock = clock;
+    }
+
+    // Return zero on admission, otherwise the whole seconds until the next window.
+    synchronized int retryAfterSeconds(String ip) {
+      long now = clock.getAsLong();
+      long current = now / 60_000;
+      if (current != minute) {
+        minute = current;
+        hits.clear();
+      }
+      if (hits.merge(ip, 1, Integer::sum) <= 40) return 0;
+      return 60 - (int) ((now % 60_000) / 1_000);
+    }
+  }
 
   @Bean
   SecurityFilterChain chain(
@@ -72,17 +95,7 @@ class Security {
       )
       .addFilterBefore(
         new OncePerRequestFilter() {
-          final Map<String, Integer> hits = new ConcurrentHashMap<>();
-          long minute;
-
-          synchronized boolean limited(String ip) {
-            long t = d.now() / 60000;
-            if (t != minute) {
-              minute = t;
-              hits.clear();
-            }
-            return hits.merge(ip, 1, Integer::sum) > 40;
-          }
+          final AuthWindow authWindow = new AuthWindow(d::now);
 
           protected void doFilterInternal(
             HttpServletRequest r,
@@ -94,12 +107,13 @@ class Security {
                 s.sendError(403);
                 return;
               }
-              if (
-                r.getServletPath().startsWith("/api/auth/") &&
-                limited(r.getRemoteAddr())
-              ) {
-                s.sendError(429);
-                return;
+              if (r.getServletPath().startsWith("/api/auth/")) {
+                int seconds = authWindow.retryAfterSeconds(r.getRemoteAddr());
+                if (seconds > 0) {
+                  s.setIntHeader(HttpHeaders.RETRY_AFTER, seconds);
+                  s.sendError(429);
+                  return;
+                }
               }
             }
             String token = Auth.cookie(r, "rq");

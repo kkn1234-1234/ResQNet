@@ -1,4 +1,39 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
+import { setTimeout as delay } from "node:timers/promises";
+
+async function authStep(page: Page, role: string, action: "login" | "logout") {
+  const button = page.getByRole("button", {
+    name: action === "login" ? "Sign in" : "Sign out",
+    exact: true,
+  });
+  const submit = async () => {
+    const [response] = await Promise.all([
+      page.waitForResponse(
+        (r) =>
+          r.request().method() === "POST" &&
+          new URL(r.url()).pathname === "/api/auth/" + action,
+      ),
+      button.click(),
+    ]);
+    return response;
+  };
+
+  let response = await submit();
+  // All browser contexts share the proxy's authentication window. Only retry
+  // an explicit throttle once, after the server says the window has reset.
+  if (response.status() === 429) {
+    const retryAfter = await response.headerValue("retry-after");
+    expect(retryAfter, role + " " + action + " Retry-After").toMatch(
+      /^(?:[1-9]|[1-5][0-9]|60)$/,
+    );
+    const waitMs = Number(retryAfter) * 1000;
+    test.setTimeout(test.info().timeout + waitMs);
+    await delay(waitMs);
+    response = await submit();
+  }
+  expect(response.status(), role + " " + action).toBe(200);
+}
+
 test("ten role dashboards, protected routes, and real CSV downloads", async ({
   browser,
 }) => {
@@ -20,7 +55,7 @@ test("ten role dashboards, protected routes, and real CSV downloads", async ({
     await page.goto("/login");
     await page.getByLabel("Demo role").selectOption(role);
     await page.getByLabel("Password", { exact: true }).fill("Riverbend!42");
-    await page.getByRole("button", { name: "Sign in" }).click();
+    await authStep(page, role, "login");
     await expect(
       page.getByRole("heading", { name: "Command centre" }),
     ).toBeVisible();
@@ -80,7 +115,7 @@ test("ten role dashboards, protected routes, and real CSV downloads", async ({
         expect(text.split("\n").length).toBeGreaterThan(5);
       }
     }
-    await page.getByRole("button", { name: "Sign out" }).click();
+    await authStep(page, role, "logout");
     await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible();
     await page.close();
   }
